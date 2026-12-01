@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema GEDEON | Consulta de infraestructura educativa - Demo</title>
+<style>
+:root{
+  --forest:#073f2b;--deep:#062f22;--green:#087443;--emerald:#0b8b55;
+  --leaf:#20a66b;--lime:#a8d94b;--mint:#e9f7ef;--pale:#f4fbf6;
+  --text:#193b2c;--muted:#61796b;--line:#cfe5d6;--white:#fff;
+  --shadow:0 10px 28px rgba(7,63,43,.08)
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#eaf6ee 0,#f7fbf8 340px,#f4f9f5 100%);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:relative;overflow:hidden;color:#fff;background:linear-gradient(115deg,var(--deep) 0%,var(--forest) 42%,#087747 100%);border-bottom:5px solid var(--lime)}
+header:before,header:after{content:"";position:absolute;border:1px solid rgba(190,239,196,.14);border-radius:50%;pointer-events:none}
+header:before{width:360px;height:360px;right:5%;top:-245px;box-shadow:0 0 0 35px rgba(190,239,196,.035),0 0 0 75px rgba(190,239,196,.025)}
+header:after{width:210px;height:210px;right:24%;bottom:-175px;box-shadow:0 0 0 28px rgba(190,239,196,.035)}
+.brand{position:relative;z-index:1;max-width:1500px;margin:auto;display:flex;align-items:center;gap:18px;padding:20px 24px}
+.logo{width:82px;height:82px;border-radius:22px;background:linear-gradient(145deg,#c7f36d,#80d64e);color:var(--deep);display:grid;place-items:center;text-align:center;font-weight:950;line-height:1;border:2px solid rgba(255,255,255,.65);flex:0 0 auto;box-shadow:0 7px 22px #001c1266;transform:rotate(-3deg)}
+.logo div{transform:rotate(3deg)}.logo strong{display:block;font-size:28px;letter-spacing:-2px}.logo span{font-size:10px;letter-spacing:.16em;font-weight:900}
+.brand h1{font-size:clamp(23px,3vw,34px);margin:0;line-height:1.12;letter-spacing:.025em;font-weight:850}.brand p{margin:7px 0 0;color:#d5f2df;font-size:14px}
+.brand-kicker{display:inline-flex;align-items:center;gap:7px;margin-bottom:7px;padding:4px 10px;border:1px solid #a8d94b66;border-radius:30px;color:#d8f5a8;background:#ffffff0d;font-size:10px;font-weight:800;letter-spacing:.15em}
+.brand-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px #a8d94b25}
+main{max-width:1500px;margin:auto;padding:22px 18px 18px}
+.notice{background:#f1f9d9;border:1px solid #cfe69b;color:#49651f;border-left:5px solid #8fca35;border-radius:10px;padding:11px 14px;margin:0 0 17px;font-size:13px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:var(--shadow)}
+.search{position:relative;padding:20px;margin-bottom:18px;border-top:4px solid var(--emerald)}
+h2{font-size:17px;margin:0 0 15px;color:var(--forest);letter-spacing:.025em}
+.search h2{display:flex;align-items:center;gap:10px}.search h2:before{content:"⌕";display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:var(--mint);color:var(--green);font-size:22px}
+.fields{display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr;gap:12px}
+label{font-weight:750;display:block;font-size:13px;color:#315b43}
+input,select{width:100%;margin-top:6px;min-height:44px;border:1px solid #b8d5c2;border-radius:8px;padding:9px 11px;font:inherit;color:var(--text);background:#fbfefc;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{border-color:var(--emerald);box-shadow:0 0 0 3px #0b8b551a;outline:0}
+button{border:0;border-radius:8px;font:inherit;font-weight:800;cursor:pointer;padding:11px 20px;background:linear-gradient(135deg,var(--green),var(--emerald));color:#fff;box-shadow:0 4px 10px #08744325;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.07);transform:translateY(-1px)}button:focus-visible,input:focus-visible,select:focus-visible,tr:focus-visible{outline:3px solid #a8d94b;outline-offset:2px}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:15px}.secondary{background:#e8f5ec;color:var(--forest);border:1px solid #c7e2d0;box-shadow:none}
+.hint{color:var(--muted);font-size:13px}
+.content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:17px;align-items:start}
+.bar{background:linear-gradient(100deg,var(--forest),#087747 72%,#11965d);color:#fff;padding:13px 16px;margin:0;font-size:14px;letter-spacing:.045em;border-bottom:3px solid var(--lime)}
+.count{padding:13px 15px 0;color:var(--green);font-weight:800;font-size:13px}
+.tablewrap{overflow:auto;max-height:65vh;margin:11px 12px;border:1px solid #d6e9dc;border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;text-align:left;min-width:560px}
+thead th{background:#0b8050;color:#fff;position:sticky;top:0;padding:11px 10px;z-index:1;font-weight:750}
+td{padding:10px;border-bottom:1px solid #e3efe7;white-space:pre-line;overflow-wrap:anywhere}
+tbody tr{cursor:pointer;transition:background .12s}tbody tr:nth-child(odd){background:#f2faf5}tbody tr:hover,tbody tr[aria-selected=true]{background:#d8f1e1}tbody tr[aria-selected=true]{box-shadow:inset 4px 0 #79bd36}
+tbody td:first-child{font-weight:800;color:var(--forest);white-space:nowrap}
+.footnote{padding:0 15px 14px;color:var(--muted);font-size:12px}
+.detailbody{padding:17px;max-height:72vh;overflow:auto}.detailbody h3{font-size:21px;color:var(--forest);text-align:center;margin:0 0 17px;overflow-wrap:anywhere}
+.group{margin-bottom:18px}.group h4{background:linear-gradient(90deg,#e3f5e9,#f2faf4);color:#08613d;border-left:4px solid var(--leaf);font-size:13px;letter-spacing:.035em;padding:9px 11px;margin:0 0 7px;border-radius:5px}
+.entry{padding:7px 3px;border-bottom:1px solid #edf4ef;white-space:pre-wrap;overflow-wrap:anywhere}.entry strong{color:#285a40}
+.empty{color:var(--muted);text-align:center;padding:28px 10px}.tag{display:inline-block;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:850;background:#e2f5e9;color:#075c39;border:1px solid #c5e8d1}
+.mobileback{display:none}footer{text-align:center;color:#dff3e5;background:linear-gradient(90deg,var(--deep),var(--forest));padding:14px;font-size:12px;margin-top:14px;border-top:3px solid var(--lime)}
+@media(max-width:900px){.fields{grid-template-columns:1fr 1fr}.content{grid-template-columns:1fr}.tablewrap{max-height:48vh}.detailbody{max-height:none}}
+@media(max-width:600px){.brand{padding:15px 13px;gap:12px}.logo{width:66px;height:66px;border-radius:17px}.logo strong{font-size:23px}.logo span{font-size:8px}.brand h1{font-size:22px}.brand p{font-size:11px}.brand-kicker{font-size:8px}main{padding:12px 10px}.search{padding:14px}.fields{grid-template-columns:1fr}.hint{flex-basis:100%}.detailbody{padding:13px}.bar{font-size:12px}}
+@media print{header,.search,.results,footer,.mobileback,.notice{display:none!important}.content{display:block}.detailbody{max-height:none;overflow:visible}.panel{border:0;box-shadow:none}.group{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo" aria-label="Logotipo de demostración Sistema Gedeon"><div><strong>SG</strong><span>GEDEON</span></div></div>
+    <div>
+      <div class="brand-kicker">PLATAFORMA DE CONSULTA INSTITUCIONAL</div>
+      <h1>SISTEMA GEDEON</h1>
+      <p>Gestión y consulta de información de infraestructura educativa</p>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="notice"><strong>VERSIÓN DEMOSTRATIVA:</strong> contiene registros de ejemplo para probar el buscador. Los códigos y campos no consignados deben verificarse y completarse con el padrón oficial antes de publicar.</div>
+  <section class="panel search" aria-labelledby="searchTitle">
+    <h2 id="searchTitle">BÚSQUEDA DE INSTITUCIONES EDUCATIVAS</h2>
+    <form id="searchForm">
+      <div class="fields">
+        <label>Código local<input id="local" type="search" placeholder="Ej. 230398"></label>
+        <label>Código modular<input id="modular" type="search" placeholder="Ingrese código"></label>
+        <label>Nombre del local educativo<input id="name" type="search" placeholder="Ej. San José"></label>
+        <label>Distrito<select id="district"><option value="">Todos los distritos</option></select></label>
+      </div>
+      <div class="actions">
+        <button type="submit">BUSCAR</button>
+        <button class="secondary" type="button" id="clear">LIMPIAR</button>
+        <span class="hint">Puede utilizar uno o varios criterios.</span>
+      </div>
+    </form>
+  </section>
+
+  <div class="content">
+    <section class="panel results" aria-labelledby="resultsTitle">
+      <h2 class="bar" id="resultsTitle">RESULTADOS DE BÚSQUEDA</h2>
+      <div class="count" id="count" aria-live="polite">7 instituciones de ejemplo</div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Cód. local / registro</th><th>Cód. modular</th><th>Institución educativa</th><th>Distrito</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="footnote">Seleccione una institución para ver su información.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="detailTitle">
+      <h2 class="bar" id="detailTitle">FICHA DE INFORMACIÓN INSTITUCIONAL</h2>
+      <div class="detailbody" id="detail"><div class="empty">Seleccione una institución de la lista para consultar su ficha.</div></div>
+    </section>
+  </div>
+</main>
+<footer>SISTEMA GEDEON · Gestión de infraestructura educativa · VERSIÓN DEMOSTRATIVA</footer>
+<script>
+const institutions = [
+  {
+    id:1, local:'230398', modular:'No consignado', otherCodes:['B0-0479386'], name:'I.E. 31343 San José Alto Vaquería', district:'Por confirmar', level:'Primaria', conservation:'REGULAR',
+    location:'Localidad Alto Vaquería, provincia de Chanchamayo, Junín', property:'No consignado', water:'Red pública', sewage:'Poza ciega', energy:'Red pública',
+    observations:'Registro de ejemplo elaborado con la información disponible. Confirmar distrito y códigos en el padrón oficial.', date:'04/11/2026'
+  },
+  {
+    id:2, local:'231232', modular:'No consignado', otherCodes:['B0-0369579'], name:'I.E. 30907 Palmatambo', district:'Perené', level:'Primaria', conservation:'MUY MALA',
+    location:'Localidad Palmatambo, distrito de Perené, provincia de Chanchamayo, Junín', property:'No consignado', water:'Ojo de agua', sewage:'Pozo séptico', energy:'No disponible',
+    observations:'Condición de conservación registrada como MUY MALA. Se requiere priorizar la evaluación de las condiciones de infraestructura y servicios.', date:'05/11/2026'
+  },
+  {
+    id:3, local:'No consignado', modular:'No consignado', otherCodes:['A2-1741222','B0-0365254'], name:'I.E. 31231 Margarita', district:'Perené', level:'Inicial y Primaria', conservation:'MALA',
+    location:'Localidad Margarita, distrito de Perené, provincia de Chanchamayo, Junín', property:'No consignado', water:'Manantial / riachuelo', sewage:'Poza ciega', energy:'Red pública',
+    observations:'El local comprende los niveles de Inicial y Primaria. Se registra condición de conservación MALA.', date:'06/11/2026'
+  },
+  {
+    id:4, local:'233957', modular:'No consignado', otherCodes:['A2-1546944','B0-0378141','F0-1379791'], name:'I.E. 30756 Río Seco', district:'San Luis de Shuaro', level:'Inicial, Primaria y Secundaria', conservation:'MALA',
+    location:'Localidad Río Seco, distrito de San Luis de Shuaro, provincia de Chanchamayo, Junín', property:'No consignado', water:'No consignado', sewage:'No consignado', energy:'No consignado',
+    observations:'Local educativo con atención en los niveles de Inicial, Primaria y Secundaria. Condición de conservación confirmada: MALA.', date:'No consignada'
+  },
+  {
+    id:5, local:'No consignado', modular:'No consignado', otherCodes:[], name:'I.E. Juan Pablo II – Las Malvinas', district:'San Ramón', level:'No consignado', conservation:'No consignado',
+    location:'Sector Las Malvinas, distrito de San Ramón, provincia de Chanchamayo, Junín', property:'No consignado', water:'No consignado', sewage:'No consignado', energy:'No consignado',
+    observations:'Se cuenta con ubicación confirmada en el distrito de San Ramón. Código de local pendiente de completar.', date:'No consignada'
+  },
+  {
+    id:6, local:'234377', modular:'No consignado', otherCodes:['A2-0376343'], name:'I.E. 332 Domingo Savio', district:'San Ramón', level:'Inicial', conservation:'BUENA',
+    location:'Localidad y distrito de San Ramón, provincia de Chanchamayo, Junín', property:'Partida / título de saneamiento N.º 11056142', water:'Red pública', sewage:'Red pública', energy:'Red pública',
+    observations:'Se reporta filtración de agua en techos y colapso frecuente del desagüe, asociado a tuberías de tamaño inadecuado. La clasificación registrada es BUENA; revisar la correspondencia con el diagnóstico actualizado.', date:'No consignada'
+  },
+  {
+    id:7, local:'234711', modular:'No consignado', otherCodes:['A2-1547165','B0-0692061'], name:'I.E. 31695 Nueva Vista', district:'San Ramón', level:'Inicial y Primaria', conservation:'MALA',
+    location:'Localidad Nueva Vista, distrito de San Ramón, provincia de Chanchamayo, Junín', property:'Escritura pública; saneamiento en proceso', water:'No consignado', sewage:'No consignado', energy:'No consignado',
+    observations:'Se registran paredes húmedas en el primer piso, mobiliario y puertas apolillados, además de goteras.', date:'No consignada'
+  }
+];
+
+const $ = id => document.getElementById(id);
+const rows = $('rows');
+let filtered = [...institutions];
+let selectedId = null;
+
+function esc(value){return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function allCodes(item){return [item.local,item.modular,...item.otherCodes].filter(v => v && v !== 'No consignado').join(' ').toLowerCase();}
+function fillDistricts(){
+  [...new Set(institutions.map(x=>x.district))].sort().forEach(d=>{
+    const opt=document.createElement('option'); opt.value=d; opt.textContent=d; $('district').appendChild(opt);
+  });
+}
+function renderRows(){
+  rows.innerHTML='';
+  $('count').textContent=`${filtered.length} ${filtered.length===1?'institución encontrada':'instituciones encontradas'}`;
+  if(!filtered.length){rows.innerHTML='<tr><td colspan="4" class="empty">No se encontraron instituciones con esos criterios.</td></tr>';return;}
+  filtered.forEach(item=>{
+    const tr=document.createElement('tr');
+    tr.tabIndex=0; tr.setAttribute('aria-selected',String(item.id===selectedId));
+    tr.innerHTML=`<td>${esc(item.local)}</td><td>${esc(item.modular)}</td><td>${esc(item.name)}</td><td>${esc(item.district)}</td>`;
+    tr.addEventListener('click',()=>selectInstitution(item.id));
+    tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectInstitution(item.id);}});
+    rows.appendChild(tr);
+  });
+}
+function field(label,value){return `<div class="entry"><strong>${esc(label)}:</strong> ${esc(value || 'No consignado')}</div>`;}
+function renderDetail(item){
+  if(!item){$('detail').innerHTML='<div class="empty">Seleccione una institución de la lista para consultar su ficha.</div>';return;}
+  const conservation = item.conservation==='No consignado' ? 'No consignado' : item.conservation;
+  $('detail').innerHTML=`
+    <h3>${esc(item.name)}</h3>
+    <div class="group"><h4>IDENTIFICACIÓN GENERAL</h4>
+      ${field('Código local / registro',item.local)}${field('Código modular',item.modular)}${field('Otros códigos registrados',item.otherCodes.join(' / ') || 'No consignado')}
+      ${field('Nivel educativo',item.level)}${field('Ubicación',item.location)}${field('Distrito',item.district)}
+    </div>
+    <div class="group"><h4>SANEAMIENTO FÍSICO-LEGAL</h4>
+      ${field('Situación registral',item.property)}
+    </div>
+    <div class="group"><h4>SERVICIOS BÁSICOS</h4>
+      ${field('Abastecimiento de agua',item.water)}${field('Disposición de desagüe',item.sewage)}${field('Energía eléctrica',item.energy)}
+    </div>
+    <div class="group"><h4>ESTADO DE CONSERVACIÓN Y DIAGNÓSTICO</h4>
+      <div class="entry"><strong>Clasificación:</strong> <span class="tag">${esc(conservation)}</span></div>
+      ${field('Observaciones',item.observations)}${field('Fecha de registro fotográfico / diagnóstico',item.date)}
+    </div>
+    <div class="footnote">Ficha demostrativa. La información debe contrastarse con los formatos y documentos oficiales antes de su uso institucional.</div>`;
+}
+function selectInstitution(id){
+  selectedId=id; renderRows(); renderDetail(institutions.find(x=>x.id===id));
+  if(window.matchMedia('(max-width: 900px)').matches){$('detailTitle').scrollIntoView({behavior:'smooth',block:'start'});}
+}
+function search(){
+  const local=$('local').value.trim().toLowerCase();
+  const modular=$('modular').value.trim().toLowerCase();
+  const name=$('name').value.trim().toLowerCase();
+  const district=$('district').value;
+  filtered=institutions.filter(item=>{
+    const code=allCodes(item);
+    const matchesLocal=!local || code.includes(local);
+    const matchesModular=!modular || code.includes(modular) || item.modular.toLowerCase().includes(modular);
+    const matchesName=!name || item.name.toLowerCase().includes(name);
+    const matchesDistrict=!district || item.district===district;
+    return matchesLocal && matchesModular && matchesName && matchesDistrict;
+  });
+  selectedId=null; renderRows(); renderDetail(null);
+}
+$('searchForm').addEventListener('submit',e=>{e.preventDefault();search();});
+$('clear').addEventListener('click',()=>{$('searchForm').reset();filtered=[...institutions];selectedId=null;renderRows();renderDetail(null);});
+fillDistricts(); renderRows(); renderDetail(null);
+</script>
+</body>
+</html>
